@@ -20,3 +20,11 @@ Only monitor jobs, downloads, installs, devices, or other ongoing work when the 
 - Use patch increments `.1` through `.4` within a minor series for small user-facing fixes and refinements. Advance the minor number and reset the patch for a substantial feature or coherent set of larger user-facing improvements. Continue the same pattern through `v1.4`. An explicitly authorized major-series rollover starts at `v2.0`. At patch `.4`, use the next planned release or follow an explicitly requested maintenance version.
 - Choose the increment from the completed user-facing changes going into the release, including work in the commits being prepared. Treat related commits as one release. Keep routine internal changes, documentation, tests, dependency maintenance, and packaging in the current or pending version. Review existing drafts and reuse a matching pending version when appropriate. Bump the version only when the user explicitly requests it for the current work.
 - Keep public labels consistent across the app, guides, and release notes. Preserve historical version identifiers and dates. Apply project-specific version exceptions where they are explicitly documented.
+
+## Shared push guard
+
+- Keep the portable `.githooks` guard consistent with the maintained shared source. Enable it in each checkout using `git config --local core.hooksPath .githooks`. Application version and DMG presentation-only edits may push directly; dependency, install-script, signing, and other manifest changes require a reviewed pull request and passing Code Quality.
+
+## macOS DMG presentation
+
+- Omit custom DMG volume icons and `.VolumeIcon.icns`; set the DMG icon to null and retain the application icon. Use the standard mounted-drive icon. Center the app, drag arrow, and Applications shortcut as a group horizontally and vertically on the gray background in the opening window. Keep layout metadata hidden with Finder and filesystem flags, so only the app and Applications shortcut appear even when hidden files are shown. Never change Finder's hidden-file preference. Verify actual mounted images during an authorized installer build.
