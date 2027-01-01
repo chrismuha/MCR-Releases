@@ -1,3 +1,7 @@
+## No pull request creation
+
+- Never create or open a pull request for repository work. A push request authorizes validated work to be pushed directly to `main`; it does not authorize creating a pull request. Keep existing tests, security checks, Code Quality, and branch protections. If direct pushing is blocked, report the blocker without opening a pull request or bypassing protections. Existing pull requests may be inspected or resolved only within the user's authorized task.
+
 ## Monitor only on request
 
 Only monitor jobs, downloads, installs, devices, or other ongoing work when the user explicitly asks for monitoring or asks you to wait for a specific outcome. This applies to every task, workspace, and tool. A request to start background work authorizes starting it and confirming that it started. Leave periodic checks, status updates, and monitoring schedules for an explicit request. For a one-time status question, check once and report the result. Background work can continue independently.
@@ -16,14 +20,14 @@ Only monitor jobs, downloads, installs, devices, or other ongoing work when the 
 
 ## Release version numbering
 
-- Use a separate release sequence for each versioned project. A new sequence starts at `1.0.0`. Show zero-patch versions as `v1.0`, `v1.1`, and so on in public app and documentation labels. Show all three parts for maintenance patches, such as `v1.0.4`. Keep all three parts in machine-readable metadata and GitHub release titles and tags.
-- Use patch increments `.1` through `.4` within a minor series for small user-facing fixes and refinements. Advance the minor number and reset the patch for a substantial feature or coherent set of larger user-facing improvements. Continue the same pattern through `v1.4`. An explicitly authorized major-series rollover starts at `v2.0`. At patch `.4`, use the next planned release or follow an explicitly requested maintenance version.
+- Use a separate release sequence for each versioned project. A new sequence starts at `1.0.0`. Use all three version numbers, including a zero patch, in public labels, documentation, metadata, and GitHub release titles and tags. Display labels and tags use the existing `v` prefix, such as `v1.0.0` and `v1.0.4`.
+- Use patch increments `.1` through `.4` within a minor series for small user-facing fixes and refinements. Advance the minor number and reset the patch for a substantial feature or coherent set of larger user-facing improvements. Continue the same pattern through `v1.4.0`. An explicitly authorized major-series rollover starts at `v2.0.0`. At patch `.4`, use the next planned release or follow an explicitly requested maintenance version.
 - Choose the increment from the completed user-facing changes going into the release, including work in the commits being prepared. Treat related commits as one release. Keep routine internal changes, documentation, tests, dependency maintenance, and packaging in the current or pending version. Review existing drafts and reuse a matching pending version when appropriate. Bump the version only when the user explicitly requests it for the current work.
 - Keep public labels consistent across the app, guides, and release notes. Preserve historical version identifiers and dates. Apply project-specific version exceptions where they are explicitly documented.
 
 ## Shared push guard
 
-- Keep the portable `.githooks` guard consistent with the maintained shared source. Enable it in each checkout using `git config --local core.hooksPath .githooks`. Application version and DMG presentation-only edits may push directly; dependency, install-script, signing, and other manifest changes require a reviewed pull request and passing Code Quality.
+- Keep the portable `.githooks` guard enabled and consistent with the maintained shared source. Do not create pull requests. Push authorized changes directly to `main` after validation; report any guard or remote protection blocker without bypassing it.
 
 ## macOS DMG presentation
 
@@ -65,6 +69,20 @@ Only monitor jobs, downloads, installs, devices, or other ongoing work when the 
 - In project archives and utilities folders, place installers directly under `versions/pre-releases/v<version>/` for prereleases or `versions/releases/v<version>/` for stable releases, following existing version folder names. Do not add dated build subfolders.
 - A requested build authorizes replacing the superseded installers in each of the project's existing app updates locations. Follow the App updates replacement procedure below. Keep the project archive and MCR Utilities as versioned installer history.
 - After the requested build and installer delivery succeed, commit and push the completed project changes to `main`, then verify that the remote `main` contains the delivered source. A build request does not authorize GitHub release publication or a version change. Keep a prepared GitHub release unpublished unless publication is explicitly requested.
+
+## README content and editing authorization
+
+- Never create, modify, rewrite, reformat, rename, or remove README files unless the user explicitly requests that README change for the current work. Requests for features, fixes, documentation, release notes, builds, version changes, commits, or pushes do not by themselves authorize README edits.
+- Program README files must contain only the program description. Keep setup instructions, development details, usage guides, changelogs, release notes, badges, and other content in their appropriate separate files. This content standard does not authorize cleaning up an existing README without an explicit request.
+- Preserve the existing description and any unrelated user work when an authorized README edit is narrower than a full rewrite. Do not automatically update a README as part of another workflow.
+
+## Release-note accuracy and consolidation
+
+- Review the actual source and release history since the preceding released version before describing a feature as new. A feature already present in an earlier release must be described as improved or fixed, with the specific completed behavior, rather than added again.
+- Describe each feature's net completed behavior for the pending release. Combine its initial implementation and refinements made before that release into one coherent entry or a small set of distinct outcomes. Do not narrate an added-then-fixed development sequence as separate release accomplishments.
+- Include only implemented and verified changes. Keep unresolved findings and planned work out of completed release notes; maintain them in the appropriate issue or Help content instead.
+- Reconcile current in-program notes, changelogs, and matching GitHub release notes against the same completed change set. Preserve distinct changes and historical release content, versions, and dates. Remove duplicate current entries only after verifying that the preceding release already included the claimed behavior.
+- Apply each destination's existing presentation rules: meaningful alphabetical categories and bullets in the program, and a single alphabetical bullet list on GitHub. Preparing accurate notes does not authorize a version change, build, push, or release publication.
 
 ## Current version and release-note policy
 
@@ -148,5 +166,5 @@ This policy applies throughout this workspace and its child repositories. It sup
 
 ## Shared push guard
 
-- Maintain and enable the portable `.githooks` guard in each checkout. Application version and DMG presentation-only changes may push directly when pushing is authorized. Dependencies, install scripts, signing settings, and other manifest changes retain their reviewed-pull-request and Code Quality requirements. Never bypass the guard simply to complete a routine push.
+- Maintain and enable the portable `.githooks` guard in each checkout. Do not create or open pull requests. When pushing is authorized, validate the completed changes and push directly to `main`. Preserve regression checks, security checks, Code Quality, and remote branch protections. If a guard or remote rule blocks a direct push, report the specific blocker; do not open a pull request or bypass protections.
 <!-- shared-cross-repository-guidance:end -->
